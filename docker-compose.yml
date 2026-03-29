@@ -1,0 +1,30 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "8092:80"
+    volumes:
+      - ./src:/var/www/html
+    networks:
+      - final_net
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: docker
+      MYSQL_DATABASE: final_db_67704242
+    networks:
+      - final_net
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+    networks:
+      - final_net
+
+networks:
+  final_net:
